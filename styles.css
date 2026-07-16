@@ -484,11 +484,32 @@ section {
     text-align: center;
 }
 
+/* Destino de todos los botones de la página.
+   scroll-margin-top evita que la barra fija tape el formulario al saltar. */
 .order-form-card {
     background: white;
     padding: 40px;
     border-radius: var(--border-radius-lg);
     box-shadow: var(--shadow-lg);
+    scroll-margin-top: 90px;
+}
+
+/* Aviso que señala el formulario (cambia según el ancho de pantalla) */
+.form-pointer {
+    margin-top: 25px;
+    text-align: center;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--primary-color);
+}
+
+.pointer-mobile {
+    display: none;
+}
+
+.pointer-desktop {
+    display: inline;
 }
 
 .order-form-card h3 {
@@ -783,6 +804,15 @@ footer p {
 
     .order-image img {
         margin: 0 auto;
+    }
+
+    /* En una sola columna el formulario queda abajo, no al lado */
+    .pointer-desktop {
+        display: none;
+    }
+
+    .pointer-mobile {
+        display: inline;
     }
 }
 
