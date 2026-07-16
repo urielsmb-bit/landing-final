@@ -5,7 +5,14 @@
 //     Ejemplo Colombia: "573001234567"
 // ============================================================
 const WHATSAPP_NUMBER = "573193433905"; // Número de WhatsApp del negocio
-const PRECIO_KIT = 19900; // Precio de la promoción por kit (sin envío)
+
+// Combos que se ofrecen en el formulario (precios sin envío).
+// Si cambias un precio aquí, actualízalo también en el HTML del formulario.
+const COMBOS = {
+    '1': { kits: 1, precio: 19900 },
+    '2': { kits: 2, precio: 34900 },
+    '3': { kits: 3, precio: 49900 }
+};
 
 document.addEventListener('DOMContentLoaded', () => {
     // --- Acordeón de Preguntas Frecuentes ---
@@ -36,18 +43,19 @@ document.addEventListener('DOMContentLoaded', () => {
             const telefono = document.getElementById('whatsapp').value.trim();
             const ciudad = document.getElementById('ciudad').value.trim();
             const direccion = document.getElementById('direccion').value.trim();
-            const cantidad = parseInt(document.getElementById('cantidad').value, 10) || 1;
             const mascota = document.getElementById('mascota').value;
             const observaciones = document.getElementById('observaciones').value.trim();
 
-            const total = (cantidad * PRECIO_KIT).toLocaleString('es-CO');
+            const combo = COMBOS[document.querySelector('input[name="combo"]:checked').value];
+            const total = combo.precio.toLocaleString('es-CO');
+            const esponjas = combo.kits * 2;
 
             let message = `Hola, quiero hacer un pedido de Huellitas Clean.\n\n`;
             message += `Nombre: ${nombre}\n`;
             message += `WhatsApp: ${telefono}\n`;
             message += `Ciudad: ${ciudad}\n`;
             message += `Dirección: ${direccion}\n`;
-            message += `Cantidad de kits: ${cantidad}\n`;
+            message += `Combo: ${combo.kits} kit${combo.kits > 1 ? 's' : ''}\n`;
             message += `Mascota: ${mascota}\n`;
 
             if (observaciones !== '') {
@@ -55,7 +63,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             message += `\nTotal del pedido: $${total} más envío.\n`;
-            message += `Cada kit incluye 2 esponjas de regalo y el pago es contra entrega.`;
+            message += `Incluye ${esponjas} esponjas de regalo y el pago es contra entrega.`;
 
             const whatsappURL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
             window.open(whatsappURL, '_blank');

@@ -527,6 +527,117 @@ section {
     margin-bottom: 20px;
 }
 
+/* --- Opciones de combo (1, 2 o 3 kits) --- */
+.combo-options {
+    display: grid;
+    gap: 10px;
+}
+
+.combo-option {
+    display: block;
+    cursor: pointer;
+    margin: 0;
+}
+
+/* El radio real se oculta: la tarjeta completa es el control */
+.combo-option input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.combo-body {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 2px solid #E2E8F0;
+    border-radius: 12px;
+    padding: 14px;
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.combo-option:hover .combo-body {
+    border-color: var(--primary-light);
+}
+
+.combo-option input:checked + .combo-body {
+    border-color: var(--primary-light);
+    background: rgba(0, 180, 216, 0.06);
+}
+
+.combo-option input:focus-visible + .combo-body {
+    box-shadow: 0 0 0 3px rgba(0, 180, 216, 0.25);
+}
+
+.combo-radio {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    border: 2px solid #CBD5E0;
+    border-radius: 50%;
+    position: relative;
+    transition: border-color 0.2s ease;
+}
+
+.combo-option input:checked + .combo-body .combo-radio {
+    border-color: var(--primary-light);
+}
+
+.combo-option input:checked + .combo-body .combo-radio::after {
+    content: '';
+    position: absolute;
+    inset: 3px;
+    background: var(--primary-light);
+    border-radius: 50%;
+}
+
+.combo-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex-grow: 1;
+}
+
+.combo-title {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.05rem;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.combo-badge {
+    background: var(--accent-color);
+    color: #fff;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    padding: 3px 8px;
+    border-radius: 50px;
+    white-space: nowrap;
+}
+
+.badge-best {
+    background: var(--success);
+}
+
+.combo-save {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--success);
+}
+
+.combo-price {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: 1.25rem;
+    color: var(--primary-color);
+    white-space: nowrap;
+}
+
 .form-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -759,6 +870,14 @@ footer p {
 @media (max-width: 900px) {
     .hero-container, .kit-container, .order-container {
         grid-template-columns: 1fr;
+    }
+    
+    .order-summary {
+        order: 2;
+    }
+    
+    .order-form-card {
+        order: 1;
     }
     
     .hero {

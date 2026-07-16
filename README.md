@@ -9,7 +9,8 @@ Página de venta del kit **Lavaplatos Antibacterial 500 ml + 2 esponjas para mas
 
 ## Cómo funciona la página
 
-- **Formulario de pedido:** arma el pedido (nombre, teléfono, ciudad, dirección, cantidad, total calculado) y lo abre en WhatsApp listo para enviar, en texto limpio sin símbolos.
+- **Formulario de pedido:** el cliente elige un combo (1, 2 o 3 kits), llena sus datos y el pedido se abre en WhatsApp listo para enviar, en texto limpio sin símbolos.
+- **Combos y precios:** se definen en la constante `COMBOS` de `script.js`. Si cambias un precio ahí, actualízalo también en el HTML del formulario (`index.html`), donde se muestra al cliente.
 - **Foto real del producto:** sección con una foto real ampliable (lightbox) y explicación de lo que recibe el cliente.
 - **FAQ:** acordeón con preguntas frecuentes, incluye la aclaración de que el envío se cobra aparte.
 

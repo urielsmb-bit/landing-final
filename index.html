@@ -198,7 +198,7 @@
                     <img src="assets/promo-19900.jpg" alt="Gran promoción: 1 lavaplatos líquido y 2 esponjas para mascotas por $19.900 más costos de envío" loading="lazy">
                 </div>
                 <p class="form-pointer">
-                    <span class="pointer-mobile">👇 Haz tu pedido en el formulario de abajo</span>
+                    <span class="pointer-mobile">👆 Haz tu pedido en el formulario de arriba</span>
                     <span class="pointer-desktop">👉 Haz tu pedido en el formulario de al lado</span>
                 </p>
             </div>
@@ -209,6 +209,43 @@
                 
                 <form id="checkoutForm">
                     <div class="form-group">
+                        <label>Elige tu combo</label>
+                        <div class="combo-options">
+                            <label class="combo-option">
+                                <input type="radio" name="combo" value="1">
+                                <span class="combo-body">
+                                    <span class="combo-radio"></span>
+                                    <span class="combo-info">
+                                        <span class="combo-title">1 Kit</span>
+                                    </span>
+                                    <span class="combo-price">$19.900</span>
+                                </span>
+                            </label>
+                            <label class="combo-option">
+                                <input type="radio" name="combo" value="2" checked>
+                                <span class="combo-body">
+                                    <span class="combo-radio"></span>
+                                    <span class="combo-info">
+                                        <span class="combo-title">2 Kits <span class="combo-badge">MÁS VENDIDO</span></span>
+                                        <span class="combo-save">Ahorras $4.900</span>
+                                    </span>
+                                    <span class="combo-price">$34.900</span>
+                                </span>
+                            </label>
+                            <label class="combo-option">
+                                <input type="radio" name="combo" value="3">
+                                <span class="combo-body">
+                                    <span class="combo-radio"></span>
+                                    <span class="combo-info">
+                                        <span class="combo-title">3 Kits <span class="combo-badge badge-best">MEJOR OFERTA</span></span>
+                                        <span class="combo-save">Ahorras $9.800</span>
+                                    </span>
+                                    <span class="combo-price">$49.900</span>
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-group">
                         <label for="nombre">Nombre Completo</label>
                         <input type="text" id="nombre" name="nombre" required placeholder="Ej: Juan Pérez">
                     </div>
@@ -216,15 +253,9 @@
                         <label for="whatsapp">WhatsApp</label>
                         <input type="tel" id="whatsapp" name="whatsapp" required placeholder="Ej: 300 123 4567">
                     </div>
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="ciudad">Ciudad</label>
-                            <input type="text" id="ciudad" name="ciudad" required placeholder="Ej: Bogotá">
-                        </div>
-                        <div class="form-group">
-                            <label for="cantidad">Cantidad de Kits</label>
-                            <input type="number" id="cantidad" name="cantidad" value="1" min="1" required>
-                        </div>
+                    <div class="form-group">
+                        <label for="ciudad">Ciudad</label>
+                        <input type="text" id="ciudad" name="ciudad" required placeholder="Ej: Bogotá">
                     </div>
                     <div class="form-group">
                         <label for="direccion">Dirección de Entrega</label>
