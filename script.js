@@ -25,13 +25,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // --- Botón flotante de WhatsApp ---
-    const floatBtn = document.getElementById('whatsappFloat');
-    if (floatBtn) {
-        const saludo = encodeURIComponent('Hola, vi la página de Huellitas Clean y quiero más información del kit.');
-        floatBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${saludo}`;
-    }
-
     // --- Formulario de pedido → abre WhatsApp con el pedido armado ---
     const checkoutForm = document.getElementById('checkoutForm');
 
