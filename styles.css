@@ -8,6 +8,8 @@
     --primary-light: #00B4D8; /* Light blue */
     --accent-color: #FFA62B; /* Bright orange for CTA */
     --accent-hover: #FF8E00;
+    --yellow: #FFC93C; /* Amarillo de las opciones de combo */
+    --yellow-dark: #E0A800;
     --text-main: #2B2D42;
     --text-muted: #8D99AE;
     --bg-main: #FFFFFF;
@@ -551,45 +553,60 @@ section {
     display: flex;
     align-items: center;
     gap: 12px;
-    border: 2px solid #E2E8F0;
+    border: 2px solid var(--yellow);
     border-radius: 12px;
     padding: 14px;
     transition: border-color 0.2s ease, background 0.2s ease;
 }
 
 .combo-option:hover .combo-body {
-    border-color: var(--primary-light);
+    border-color: var(--yellow-dark);
+    background: rgba(255, 201, 60, 0.12);
 }
 
+/* La opción elegida se pinta de amarillo completo */
 .combo-option input:checked + .combo-body {
-    border-color: var(--primary-light);
-    background: rgba(0, 180, 216, 0.06);
+    border-color: var(--yellow-dark);
+    background: var(--yellow);
 }
 
 .combo-option input:focus-visible + .combo-body {
-    box-shadow: 0 0 0 3px rgba(0, 180, 216, 0.25);
+    box-shadow: 0 0 0 3px rgba(224, 168, 0, 0.4);
 }
 
 .combo-radio {
     flex-shrink: 0;
     width: 20px;
     height: 20px;
-    border: 2px solid #CBD5E0;
+    border: 2px solid var(--yellow-dark);
     border-radius: 50%;
     position: relative;
     transition: border-color 0.2s ease;
 }
 
 .combo-option input:checked + .combo-body .combo-radio {
-    border-color: var(--primary-light);
+    border-color: var(--text-main);
+    background: #fff;
 }
 
 .combo-option input:checked + .combo-body .combo-radio::after {
     content: '';
     position: absolute;
     inset: 3px;
-    background: var(--primary-light);
+    background: var(--text-main);
     border-radius: 50%;
+}
+
+/* Sobre el amarillo lleno, el texto y las etiquetas van en oscuro */
+.combo-option input:checked + .combo-body .combo-title,
+.combo-option input:checked + .combo-body .combo-price,
+.combo-option input:checked + .combo-body .combo-save {
+    color: var(--text-main);
+}
+
+.combo-option input:checked + .combo-body .combo-badge {
+    background: var(--text-main);
+    color: #fff;
 }
 
 .combo-info {
